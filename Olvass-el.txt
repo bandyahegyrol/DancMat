@@ -1,0 +1,11 @@
+﻿TÁNCMATRAC • WINDOWS
+1. Csomagold ki az egész ZIP-et egy mappába. A fájlokat tartsd együtt.
+2. A YouTube-vezérléshez Node.js szükséges. Ha hiányzik, telepítsd az LTS kiadást a https://nodejs.org/ oldalról.
+3. Indítsd az Inditas.cmd fájlt. A kis méretűre állított ablakot hagyd futni a játék alatt. A segédprogram csak ezen a gépen érhető el a 18763-as porton.
+4. A játékban illeszd be a YouTube-linket, majd kattints a Lejátszó megnyitása gombra. A hanghoz és képhez a „Táncmatrac – YouTube” böngészőlapot oszd meg a lap hangjával együtt. Chrome használata javasolt.
+5. Az előzetes elemzéshez a videót az elején szüneteltesd, majd válaszd az Elemzés játék nélkül gombot. A játék lapja maradjon elöl. Az elemzés egy teljes lejátszásig tart.
+6. Tanítsd be a nyilakat, majd külön a Start és Stop gombokat. Új mappából indítva a korábbi beállításokat esetleg újra meg kell adni.
+7. Ha végeztél, zárd be a játékot, a lejátszót és a kis méretűre állított segédprogramot.
+
+A YouTube-hoz internetkapcsolat és beágyazható videó szükséges. Ha a böngésző blokkolja az automatikus indítást, először kattints a videóra.
+Helyi fájlokhoz a Tancmatrac-javitott.html közvetlenül is megnyitható.

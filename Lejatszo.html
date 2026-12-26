@@ -1,0 +1,23 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><title>Táncmatrac – YouTube</title>
+<style>body{margin:0;background:#080e1b;color:white;font:22px system-ui}iframe{display:block;width:100vw;height:100vh}#hint{position:fixed;top:0;left:0;padding:16px;background:#121c32}</style>
+<div id="player"></div><div id="hint">A YouTube-lejátszó betöltése…</div>
+<script>
+const id=location.hash.slice(1),hint=document.getElementById('hint');
+let player,ready=false,wanted=false;
+function send(state){if(opener)opener.postMessage({dancePlayer:state},'*')}
+function failed(){hint.hidden=false;hint.textContent='Ez a videó nem tölthető be. Próbálj másik linket vagy hagyományos lapmegosztást.';send('error')}
+function onYouTubeIframeAPIReady(){
+ if(!/^[A-Za-z0-9_-]{11}$/.test(id))return failed();
+ player=new YT.Player('player',{videoId:id,playerVars:{origin:location.origin,playsinline:1},events:{
+ onReady(){ready=true;hint.hidden=true;send('ready')},
+ onError:failed,onAutoplayBlocked(){send('blocked')},
+ onStateChange(e){if(e.data===1)send('playing');if(e.data===0)send('ended');if(e.data===2)send('paused')}
+ }})
+}
+addEventListener('message',e=>{
+ if(!opener||e.source!==opener||e.origin!=='null'||!ready)return;
+ if(e.data==='dance-play'){wanted=true;player.playVideo()}
+ if(e.data==='dance-pause'){wanted=false;player.pauseVideo()}
+});
+addEventListener('pagehide',()=>send('closed'));
+</script><script src="https://www.youtube.com/iframe_api" onerror="failed()"></script></html>
